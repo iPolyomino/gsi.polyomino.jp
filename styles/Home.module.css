@@ -13,6 +13,13 @@
   align-items: center;
 }
 
+.crosshairToggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-inline-start: 8px;
+}
+
 .section {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
@@ -22,6 +29,23 @@
 .mapContainer {
   height: 45vh;
   width: 50vw;
+}
+
+.showCrosshair .mapContainer::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 800;
+  width: 24px;
+  height: 24px;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  background:
+    linear-gradient(#222, #222) center / 22px 2px no-repeat,
+    linear-gradient(#222, #222) center / 2px 22px no-repeat,
+    linear-gradient(#fff, #fff) center / 24px 4px no-repeat,
+    linear-gradient(#fff, #fff) center / 4px 24px no-repeat;
 }
 
 .footer{

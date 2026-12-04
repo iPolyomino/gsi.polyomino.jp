@@ -15,6 +15,7 @@ const Home = () => {
   const [latitude, setLatitude] = useState(35.68294);
   const [longitude, setLongitude] = useState(139.76778);
   const [zoom, setZoom] = useState(14);
+  const [showCrosshair, setShowCrosshair] = useState(false);
 
   // initialize map center
   useEffect(() => {
@@ -71,8 +72,16 @@ const Home = () => {
           value={zoom}
           onChange={(e) => setZoom(Number(e.target.value))}
         />
+        <label className={styles.crosshairToggle}>
+          <input
+            type="checkbox"
+            checked={showCrosshair}
+            onChange={(e) => setShowCrosshair(e.target.checked)}
+          />
+          Crosshair
+        </label>
       </header>
-      <section className={styles.section}>
+      <section className={showCrosshair ? `${styles.section} ${styles.showCrosshair}` : styles.section}>
         <Map
           format="std"
           latlng={[latitude, longitude]}
