@@ -1,9 +1,14 @@
 import dynamic from "next/dynamic";
 import { useRouter } from 'next/router'
-import { useMemo, useState, useEffect } from "react";
+import { useState, useEffect } from "react";
 import { LatLngLiteral } from "leaflet";
 
 import styles from "@/styles/Home.module.css";
+
+const Map = dynamic(() => import("../components/map"), {
+  loading: () => <p>A map is loading</p>,
+  ssr: false,
+});
 
 const Home = () => {
   const router = useRouter();
@@ -15,6 +20,8 @@ const Home = () => {
   useEffect(() => {
     if (!router.isReady) return;
     const { lat, lng, zoom } = router.query;
+    // The statically exported page receives its initial URL values after hydration.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     if (lat !== undefined && !Array.isArray(lat)) setLatitude(parseFloat(lat));
     if (lng !== undefined && !Array.isArray(lng)) setLongitude(parseFloat(lng));
     if (zoom !== undefined && !Array.isArray(zoom)) setZoom(parseInt(zoom));
@@ -25,10 +32,15 @@ const Home = () => {
   // update query parameters
   useEffect(() => {
     if (!router.isReady) return;
-    router.query.lat = latitude.toString();
-    router.query.lng = longitude.toString();
-    router.query.zoom = zoom.toString();
-    router.push(router);
+    router.push({
+      pathname: router.pathname,
+      query: {
+        ...router.query,
+        lat: latitude.toString(),
+        lng: longitude.toString(),
+        zoom: zoom.toString(),
+      },
+    });
 
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [latitude, longitude, zoom]);
@@ -38,16 +50,6 @@ const Home = () => {
     setLongitude(center.lng);
   };
 
-  const loading = () => <p>A map is loading</p>;
-
-  const Map = useMemo(
-    () =>
-      dynamic(() => import("../components/map"), {
-        loading: loading,
-        ssr: false,
-      }),
-    []
-  );
   return (
     <main className={styles.main}>
       <header className={styles.header}>
