@@ -2,8 +2,8 @@
   "name": "gsi-polyomino",
   "version": "1.0.0",
   "scripts": {
-    "dev": "next dev --webpack",
-    "build": "next build --webpack",
+    "dev": "next dev",
+    "build": "next build",
     "start": "next start",
     "lint": "eslint ."
   },
@@ -20,7 +20,6 @@
     "@types/react": "19.3.3",
     "eslint": "9.39.5",
     "eslint-config-next": "16.5.0",
-    "json-loader": "^0.5.7",
     "typescript": "6.0.3"
   }
 }
